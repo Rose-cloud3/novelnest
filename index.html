@@ -86,18 +86,18 @@ footer{text-align:center;padding:35px;color:#8b7b84;font-size:12px;border-top:1p
 </aside>
 <section class="admin-main">
   <div id="dashboard" class="admin-section">
-    <div class="admin-top"><h1>Dashboard</h1><span class="meta">Last 7 days · Prototype data</span></div>
+    <div class="admin-top"><h1>Dashboard</h1><span class="meta">Live analytics are not connected yet</span></div>
     <div class="stat-grid">
-      <div class="stat"><small>Total Users</small><strong>1,245</strong><span class="up">↑ 12.4% this month</span></div>
-      <div class="stat"><small>New Today</small><strong>28</strong><span class="up">↑ 16.7% vs yesterday</span></div>
-      <div class="stat"><small>Story Views</small><strong>8,921</strong><span class="up">↑ 8.2% this month</span></div>
-      <div class="stat"><small>Stories</small><strong id="statStories">3</strong><span class="up">Published</span></div>
+      <div class="stat"><small>Total Readers</small><strong>Not tracked</strong><span class="meta">Reader accounts are not enabled.</span></div>
+      <div class="stat"><small>Today&#39;s Visitors</small><strong>Not tracked</strong><span class="meta">Visitor analytics are not connected.</span></div>
+      <div class="stat"><small>Story Views</small><strong>Not tracked</strong><span class="meta">View tracking is not connected.</span></div>
+      <div class="stat"><small>Your Published Stories</small><strong id="statStories">0</strong><span class="meta">No original stories published yet.</span></div>
     </div>
     <div class="dash-grid">
-      <div class="panel"><h3>New Users — Last 7 Days</h3><div class="bars">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i)=>`<div class="barwrap"><div class="bar" style="height:${[38,54,47,72,61,88,100][i]}%"></div><span>${[14,21,18,27,23,31,28][i]}</span><small>${d}</small></div>`).join("")}</div></div>
-      <div class="panel"><h3>Top Stories</h3><table class="table"><tr><th>Story</th><th>Views</th></tr><tr><td>My Boss Downstairs</td><td>4,820</td></tr><tr><td>Moonlight Letters</td><td>2,160</td></tr><tr><td>The Hidden Kingdom</td><td>1,941</td></tr></table></div>
+      <div class="panel"><h3>Reader activity</h3><p class="meta">No reader activity data is available yet. This chart will appear after a real analytics system is connected.</p></div>
+      <div class="panel"><h3>Most-read stories</h3><p class="meta">No story-view data is available yet. Demo stories are not counted as your published stories.</p></div>
     </div>
-    <div class="panel" style="margin-top:20px"><h3>What you can track later</h3><p class="meta">Daily active users · New registrations · Story views · Episodes read · Likes · Comments · Bookmarks · Traffic sources · Most-read stories · Reader retention.</p></div>
+    <div class="panel" style="margin-top:20px"><h3>About these numbers</h3><p class="meta">NovelNest currently allows visitors to browse without signing in. Reader accounts, visitor analytics and story-view tracking have not been connected, so this dashboard does not invent numbers. The three stories currently visible on the public website are sample/demo content from the original prototype.</p></div>
   </div>
 
   <div id="add" class="admin-section hidden">
@@ -118,9 +118,9 @@ footer{text-align:center;padding:35px;color:#8b7b84;font-size:12px;border-top:1p
   </div>
 
   <div id="users" class="admin-section hidden">
-    <div class="admin-top"><h1>Users</h1></div>
-    <div class="stat-grid"><div class="stat"><small>Total users</small><strong>1,245</strong></div><div class="stat"><small>Active today</small><strong>184</strong></div><div class="stat"><small>New today</small><strong>28</strong></div><div class="stat"><small>Returning readers</small><strong>62%</strong></div></div>
-    <div class="panel" style="margin-top:20px"><h3>Important</h3><p class="meta">These numbers are demonstration data in this prototype. A real website will need a database and analytics system to record actual users and activity.</p></div>
+    <div class="admin-top"><h1>Readers</h1></div>
+    <div class="panel"><h3>Reader accounts are not enabled</h3><p class="meta">Readers can currently browse the website without signing in. NovelNest is not collecting reader account details, so there are no registered-user or returning-reader figures to show here.</p></div>
+    <div class="panel" style="margin-top:20px"><h3>Privacy-friendly approach</h3><p class="meta">We can add anonymous visitor and story-view analytics separately, without requiring readers to sign in. That tracking has not been configured yet.</p></div>
   </div>
 </section>
 </div>
@@ -148,7 +148,7 @@ function changeChapter(n){let i=currentChapter+n;if(i>=0&&i<stories[currentStory
 function openAdmin(){document.getElementById("readerApp").classList.add("hidden");document.getElementById("adminApp").classList.remove("hidden");adminPage("dashboard")}
 function closeAdmin(){readerPage("home")}
 function adminPage(id,btn){document.querySelectorAll(".admin-section").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(btn){document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}if(id==="manage")renderManage();window.scrollTo(0,0)}
-function renderManage(){document.getElementById("manageRows").innerHTML=Object.values(stories).map(s=>`<tr><td><strong>${s.title}</strong></td><td>${s.genre}</td><td>${s.chapters.length}</td><td>Published</td></tr>`).join("");document.getElementById("statStories").textContent=Object.keys(stories).length}
+function renderManage(){document.getElementById("manageRows").innerHTML=Object.values(stories).map(s=>`<tr><td><strong>${s.title}</strong><br><small class="meta">Sample content</small></td><td>${s.genre}</td><td>${s.chapters.length}</td><td>Demo only</td></tr>`).join("");document.getElementById("statStories").textContent="0"}
 function publishStory(e){e.preventDefault();let id="story"+Date.now(),title=document.getElementById("newTitle").value,author=document.getElementById("newAuthor").value,genre=document.getElementById("newGenre").value,desc=document.getElementById("newDesc").value,ct=document.getElementById("newChapter").value,text=document.getElementById("newText").value;stories[id]={title,author,genre,desc,cover:title.toUpperCase(),chapters:[{title:ct,text:text.split("\\n").filter(Boolean)}]};alert("Story published in this prototype!");e.target.reset();renderManage();adminPage("manage")}
 renderHome();
 </script>
