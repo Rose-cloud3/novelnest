@@ -33,7 +33,6 @@ footer{text-align:center;padding:35px;color:#8b7b84;font-size:12px;border-top:1p
   <div class="header-right">
     <button class="navbtn" onclick="readerPage('home')">Home</button>
     <button class="navbtn" onclick="readerPage('stories')">Stories</button>
-    <button class="navbtn adminbtn" onclick="openAdmin()">Admin</button>
   </div>
 </header>
 
@@ -82,75 +81,18 @@ footer{text-align:center;padding:35px;color:#8b7b84;font-size:12px;border-top:1p
 </main>
 </div>
 
-<div id="adminApp" class="hidden">
-<div class="admin">
-<aside class="sidebar">
-  <h3>NOVELNEST ADMIN</h3>
-  <button class="side-btn active" onclick="adminPage('dashboard',this)">📊 Dashboard</button>
-  <button class="side-btn" onclick="adminPage('add',this)">✍️ Add Story</button>
-  <button class="side-btn" onclick="adminPage('manage',this)">📚 Manage Stories</button>
-  <button class="side-btn" onclick="adminPage('users',this)">👤 Users</button>
-  <button class="side-btn" onclick="closeAdmin()">← View Website</button>
-</aside>
-<section class="admin-main">
-  <div id="dashboard" class="admin-section">
-    <div class="admin-top"><h1>Dashboard</h1><span class="meta">Live analytics are not connected yet</span></div>
-    <div class="stat-grid">
-      <div class="stat"><small>Total Readers</small><strong>Not tracked</strong><span class="meta">Reader accounts are not enabled.</span></div>
-      <div class="stat"><small>Today&#39;s Visitors</small><strong>Not tracked</strong><span class="meta">Visitor analytics are not connected.</span></div>
-      <div class="stat"><small>Story Views</small><strong>Not tracked</strong><span class="meta">View tracking is not connected.</span></div>
-      <div class="stat"><small>Your Published Stories</small><strong id="statStories">0</strong><span class="meta">No original stories published yet.</span></div>
-    </div>
-    <div class="dash-grid">
-      <div class="panel"><h3>Reader activity</h3><p class="meta">No reader activity data is available yet. This chart will appear after a real analytics system is connected.</p></div>
-      <div class="panel"><h3>Most-read stories</h3><p class="meta">No story-view data is available yet. Demo stories are not counted as your published stories.</p></div>
-    </div>
-    <div class="panel" style="margin-top:20px"><h3>About these numbers</h3><p class="meta">NovelNest currently allows visitors to browse without signing in. Reader accounts, visitor analytics and story-view tracking have not been connected, so this dashboard does not invent numbers. No original stories have been published yet.</p></div>
-  </div>
-
-  <div id="add" class="admin-section hidden">
-    <div class="admin-top"><h1>Add New Story</h1></div>
-    <form class="form" onsubmit="publishStory(event)">
-      <div class="row"><div class="field"><label>Story Title</label><input id="newTitle" required placeholder="Enter story title"></div><div class="field"><label>Author</label><input id="newAuthor" required value="Your Name"></div></div><div class="field"><label>Story Poster / Cover Image</label><input id="newCover" type="file" accept="image/*" onchange="previewPoster(event)"><div id="posterPreview" style="display:none;margin-top:10px"><img id="posterImage" style="width:170px;height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"></div><p class="meta">Upload a vertical poster/cover to make the story attractive on the website.</p></div>
-      <div class="row"><div class="field"><label>Genre</label><select id="newGenre"><option>Romance</option><option>Drama</option><option>Fantasy</option><option>Mystery</option></select></div><div class="field"><label>Status</label><select><option>Ongoing</option><option>Completed</option></select></div></div>
-      <div class="field"><label>Story Description</label><textarea id="newDesc" required placeholder="Write a short description..."></textarea></div>
-      <p class="meta">NovelNest stories are designed as mini-novels with around 20–25 short, engaging episodes. Important: story submissions in this prototype are temporary and will not be saved for other visitors. Wait until permanent story storage is connected before entering your final stories.</p><div class="field"><label>First Episode Title</label><input id="newChapter" required placeholder="Episode 1 title"></div>
-      <div class="field"><label>First Episode Text</label><textarea id="newText" required placeholder="Write your short episode here..."></textarea></div>
-      <button class="btn">Publish Story</button>
-    </form>
-  </div>
-
-  <div id="manage" class="admin-section hidden">
-    <div class="admin-top"><h1>Manage Stories</h1><button class="btn" onclick="adminPage('add')">+ Add Story</button></div>
-    <table class="table" style="background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden"><thead><tr><th>Story</th><th>Genre</th><th>Episodes</th><th>Status</th></tr></thead><tbody id="manageRows"></tbody></table>
-  </div>
-
-  <div id="users" class="admin-section hidden">
-    <div class="admin-top"><h1>Readers</h1></div>
-    <div class="panel"><h3>Reader accounts are not enabled</h3><p class="meta">Readers can currently browse the website without signing in. NovelNest is not collecting reader account details, so there are no registered-user or returning-reader figures to show here.</p></div>
-    <div class="panel" style="margin-top:20px"><h3>Privacy-friendly approach</h3><p class="meta">We can add anonymous visitor and story-view analytics separately, without requiring readers to sign in. That tracking has not been configured yet.</p></div>
-  </div>
-</section>
-</div>
-</div>
-
 <footer>© 2026 NovelNest · Your home for endless fiction</footer>
 
 <script>
 const stories={};
 let currentStory="boss",currentChapter=0;
-function readerPage(id){document.getElementById("adminApp").classList.add("hidden");document.getElementById("readerApp").classList.remove("hidden");document.querySelectorAll("#readerApp main").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="stories")renderAll();if(id==="home")renderHome();}
+function readerPage(id){document.getElementById("readerApp").classList.remove("hidden");document.querySelectorAll("#readerApp main").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);if(id==="stories")renderAll();if(id==="home")renderHome();}
 function renderHome(){document.getElementById("featured").innerHTML=Object.keys(stories).length?`<p class="meta">Your stories will appear here when you publish them.</p>`:`<div class="panel"><h3>Your first story is waiting to be published</h3><p class="meta">NovelNest is ready for your original stories. There are no sample stories on the website now.</p></div>`;renderAll("storyGrid")}
 function renderAll(target="allStories"){const list=Object.entries(stories);document.getElementById(target).innerHTML=list.length?list.map(([k,s])=>`<article class="card" onclick="openStory('${k}')"><div class="cover">${s.poster ? `<img src="${s.poster}" alt="${s.title} poster" style="width:100%;height:100%;object-fit:cover;border-radius:11px">` : s.cover}</div><span class="tag">${s.genre}</span><h3>${s.title}</h3><div class="meta">By ${s.author} · ${s.chapters.length} episode${s.chapters.length>1?"s":""}</div></article>`).join(""):`<div class="panel"><h3>No stories published yet</h3><p class="meta">Original stories will appear here after they are added to NovelNest.</p></div>`}
 function openStory(k){currentStory=k;const s=stories[k];document.getElementById("dCover").innerHTML=s.poster ? `<img src="${s.poster}" alt="${s.title} poster" style="width:100%;height:100%;object-fit:cover;border-radius:11px">` : s.cover;document.getElementById("dGenre").textContent=s.genre;document.getElementById("dTitle").textContent=s.title;document.getElementById("dAuthor").textContent="By "+s.author;document.getElementById("dDesc").textContent=s.desc;readerPage("details")}
 function showChapters(){const s=stories[currentStory];document.getElementById("chapterName").textContent=s.title;document.getElementById("chaptersBox").innerHTML=s.chapters.map((c,i)=>`<div class="chapter-row" onclick="readChapter(${i})"><small>EPISODE ${i+1}</small><strong>${c.title}</strong><button class="btn light">Read →</button></div>`).join("");readerPage("chapters")}
 function readChapter(i){currentChapter=i;const s=stories[currentStory],c=s.chapters[i];document.getElementById("rStory").textContent=s.title;document.getElementById("rTitle").textContent="Episode "+(i+1)+" — "+c.title;document.getElementById("rAuthor").textContent="Written by "+s.author;document.getElementById("rText").innerHTML=c.text.map(p=>`<p>${p}</p>`).join("");document.getElementById("prev").style.visibility=i?"visible":"hidden";document.getElementById("next").style.visibility=i<s.chapters.length-1?"visible":"hidden";readerPage("reader")}
 function changeChapter(n){let i=currentChapter+n;if(i>=0&&i<stories[currentStory].chapters.length)readChapter(i)}
-function openAdmin(){document.getElementById("readerApp").classList.add("hidden");document.getElementById("adminApp").classList.remove("hidden");adminPage("dashboard")}
-function closeAdmin(){readerPage("home")}
-function adminPage(id,btn){document.querySelectorAll(".admin-section").forEach(x=>x.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");if(btn){document.querySelectorAll(".side-btn").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}if(id==="manage")renderManage();window.scrollTo(0,0)}
-function renderManage(){const list=Object.values(stories);document.getElementById("manageRows").innerHTML=list.length?list.map(s=>`<tr><td><strong>${s.title}</strong></td><td>${s.genre}</td><td>${s.chapters.length}</td><td>Draft preview</td></tr>`).join(""):`<tr><td colspan="4">No stories have been added yet.</td></tr>`;document.getElementById("statStories").textContent="0"}
-function publishStory(e){e.preventDefault();let id="story"+Date.now(),title=document.getElementById("newTitle").value,author=document.getElementById("newAuthor").value,genre=document.getElementById("newGenre").value,desc=document.getElementById("newDesc").value,ct=document.getElementById("newChapter").value,text=document.getElementById("newText").value;stories[id]={title,author,genre,desc,cover:title.toUpperCase(),chapters:[{title:ct,text:text.split("\\n").filter(Boolean)}]};alert("This is only a temporary preview. Your story is not saved online yet. Please do not use this form for your final story until permanent storage is connected.");e.target.reset();renderManage();adminPage("manage")}
 renderHome();
 </script>
 </body>
