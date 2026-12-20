@@ -2,7 +2,7 @@
 window.novelnestStories = {
   "substitute-bride": {
     title: "Substitute Bride of Mr. Knight",
-    author: "NovelNest",
+    author: "Nova Bright",
     genre: "Romance · Drama",
     description: "A forced marriage. A hidden heart. Rose Halton is pushed into a marriage meant for her stepsister, Alina, with the cold CEO Jaxon Knight. What begins as an unwanted arrangement slowly becomes a journey of secrets, betrayal, identity and choosing one's own happiness.",
     poster: "assets/images/substitute-bride-poster.jpeg",
