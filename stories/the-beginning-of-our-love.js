@@ -5,7 +5,7 @@ window.novelnestStories = Object.assign(window.novelnestStories || {}, {
     "author": "Nova Bright",
     "genre": "Romance · Drama",
     "description": "Three years after the boy she loved never came to meet her, Yami has built a life around her career and keeping her heart guarded. A chance encounter with an injured stranger named Kevin turns her world upside down—and brings hidden connections, old heartbreak and an unexpected love into her life. But can she trust a new beginning when the past still hurts?",
-    "poster": "assets/images/the-beginning-of-our-love-poster.jpeg",
+    "poster": "assets/images/the-beginning-of-our-love-poster.jpg",
     "chapters": [
       {
         "title": "The Boy Who Never Came",
